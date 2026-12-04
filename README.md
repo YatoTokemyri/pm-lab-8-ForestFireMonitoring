@@ -8,9 +8,9 @@
 
 | Участник | Роль в ЛР 3 | GitHub |
 |---|---|---|
-| Данил М. | Владелец продукта/Технический лидер | @YatoTokemyri |
-| Юлия З. | Менеджер проекта | @tenten693 |
-| Айнур С. | Финансовый аналитик | @moonEkho |
+| Данил М. | Технический лидер | @YatoTokemyri |
+| Юлия З. | Ответственный за качество | @tenten693 |
+| Айнур С. | Менеджер проекта/Владелец продукта | @moonEkho |
 
 ## Ссылки
 
@@ -19,6 +19,7 @@
 - Задание ЛР 1: [docs/tasks/lab-1-assignment.md](docs/tasks/lab-1-assignment.md)
 - Задание ЛР 2: [docs/tasks/lab-2-assignment.md](docs/tasks/lab-2-assignment.md)
 - Задание ЛР 3: [docs/tasks/lab-3-assignment.md](docs/tasks/lab-3-assignment.md)
+- Задание ЛР 4: [docs/tasks/lab-4-assignment.md](docs/tasks/lab-4-assignment.md)
 - Как сделать Pull Request в браузере: [docs/guides/pr-web-ui.md](docs/guides/pr-web-ui.md)
 
 ## Статус
@@ -27,8 +28,8 @@
 |---|---|---|
 | 1 | Инициация проекта | сдана |
 | 2 | Требования, содержание, данные | сдана |
-| 3 | Планирование | в работе |
-| 4 | Риски и качество | |
+| 3 | Планирование | сдана |
+| 4 | Риски и качество | в работе |
 | 5 | Исполнение и мониторинг | |
 | 6 | Завершение и защита | |
 
@@ -57,6 +58,8 @@
 │   ├── estimation.md            оценки
 │   ├── go-no-go.md              критерии go/no-go
 │   ├── schedule.md              расписание
+│   ├── quality-plan.md          план управления качеством
+│   ├── risk-register.md         реестр рисков
 │   └── ForestFireMonitoring-charter.p...   презентация устава
 ├── data/
 │   ├── manual/                  таблицы, собранные вручную
