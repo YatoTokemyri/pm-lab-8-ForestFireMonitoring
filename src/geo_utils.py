@@ -50,3 +50,51 @@ def share_within(targets: gpd.GeoDataFrame, sources: gpd.GeoDataFrame, distance_
         return 0.0
     dist = nearest_distance(targets, sources)
     return float((dist <= distance_m).mean())
+
+
+
+def area_km2(gdf: gpd.GeoDataFrame) -> float:
+    """Суммарная площадь полигонов слоя в квадратных километрах.
+
+    Слой переводится в метрическую проекцию через to_metric(), поэтому
+    площади не считаются в градусах. Пустой слой даёт 0.0.
+    """
+    if gdf.empty:
+        return 0.0
+    metric = to_metric(gdf)
+    return float(metric.geometry.area.sum() / 1_000_000)
+
+
+def share_in_boundary(targets: gpd.GeoDataFrame, boundary: gpd.GeoDataFrame) -> float:
+    """Доля объектов targets, попавших внутрь границы boundary (от 0.0 до 1.0).
+
+    Нужна, чтобы проверить, что очаги и камеры лежат в границах расчётной
+    территории. Пустой слой targets даёт 0.0.
+    """
+    if targets.empty:
+        return 0.0
+    if boundary.empty:
+        raise ValueError("Слой границы пуст: доля внутри границы не определена")
+    if targets.crs is None or boundary.crs is None:
+        raise ValueError("У слоёв не задана система координат (CRS)")
+    border = to_metric(boundary)
+    inside = targets.to_crs(border.crs).within(border.geometry.union_all())
+    return float(inside.mean())
+
+
+def count_per_district(points: gpd.GeoDataFrame, districts: gpd.GeoDataFrame,
+                       name_col: str = "name") -> dict[str, int]:
+    """Число точек в каждом районе: {название района: количество}."""
+    if name_col not in districts.columns:
+        raise ValueError(f"В слое районов нет поля {name_col}")
+    if points.empty:
+        return {str(name): 0 for name in districts[name_col]}
+    borders = to_metric(districts)
+    joined = gpd.sjoin(
+        points.to_crs(borders.crs),
+        borders[[name_col, "geometry"]],
+        how="inner",
+        predicate="within",
+    )
+    counts = joined[name_col].value_counts()
+    return {str(name): int(counts.get(name, 0)) for name in borders[name_col]}
