@@ -1,6 +1,6 @@
 # #103 · Сверка условий доступа к NASA FIRMS
 
-Дата проверки: 14.12.2026. Плановый срез Sprint 1, WBS 1.3, [#103](https://github.com/YatoTokemyri/pm-lab-8-ForestFireMonitoring/issues/103), [#86](https://github.com/YatoTokemyri/pm-lab-8-ForestFireMonitoring/issues/86). Проверен снимок репозитория `c25ac4cc22ba394098109083be1db886945934d7`.
+Дата проверки: 14.12.2026. Плановый срез Sprint 1, WBS 1.3, [#103](https://github.com/YatoTokemyri/pm-lab-8-ForestFireMonitoring/issues/103), [#86](https://github.com/YatoTokemyri/pm-lab-8-ForestFireMonitoring/issues/86).
 
 Проверены карточка DS-01 в `data/sources.md` и официальная документация NASA. Ключ MAP_KEY не запрашивался, запросы к API не выполнялись: фактическая выгрузка и замер задержки — задача #86. Для пробной выгрузки выбран один продукт — `VIIRS_NOAA20_NRT`.
 
